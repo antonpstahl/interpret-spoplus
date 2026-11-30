@@ -5,7 +5,7 @@ Example and design notes for `SPOPlusEBM` and `CustomObjectiveEBM`: EBMs trained
 | File | Contents |
 | --- | --- |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | How the Python gradient reaches libebm, components, design decisions, limitations |
-| [shortest_path_ebm_mse_vs_spoplus.ipynb](shortest_path_ebm_mse_vs_spoplus.ipynb) | EBM trained with MSE vs. SPO+ on a PyEPO shortest-path problem: regret, MSE, permutation feature importance, the EBM's own importance, shape functions. Outputs are saved, so it can be read without running it. |
+| [shortest_path_ebm_mse_vs_spoplus.ipynb](shortest_path_ebm_mse_vs_spoplus.ipynb) | EBM trained with MSE vs. SPO+ on a PyEPO shortest-path problem: regret, MSE, permutation feature importance, the EBM's own importance, shape functions. All outputs are saved; the notebook is meant to be read, running it is optional. |
 | `results/` | Created by the notebook: cached results (not tracked, `*.csv` is ignored). Delete to recompute. |
 | `img/` | Diagrams used in ARCHITECTURE.md |
 
@@ -25,9 +25,9 @@ model.regret(X, C)  # normalized decision regret
 model.to_ebm(k)  # regular ExplainableBoostingRegressor for cost component k
 ```
 
-## Running the notebook
+## Running the notebook (optional)
 
-The notebook reuses the data generator and evaluation code of a pre-study with a linear model, [FeatureSelection-XAI-SPOPlus-MSE](https://github.com/antonpstahl/FeatureSelection-XAI-SPOPlus-MSE) (`src/prestudy.py`), so that both studies use identical data and metrics. To run it:
+The package and its tests need no solver license. The notebook reuses the data generator and evaluation code of a pre-study with a linear model, [FeatureSelection-XAI-SPOPlus-MSE](https://github.com/antonpstahl/FeatureSelection-XAI-SPOPlus-MSE) (`src/prestudy.py`), so that both studies use identical data and metrics. To run it:
 
 1. Clone that repository next to this one, or set `PRESTUDY_SRC` to its `src/` folder.
 2. Install its dependencies (`pyepo`, `gurobipy`, `torch`, `scipy`, `matplotlib`, `pandas`) plus `joblib`. The pip `gurobipy` ships a size-limited license that is enough for the 5×5 grid.
