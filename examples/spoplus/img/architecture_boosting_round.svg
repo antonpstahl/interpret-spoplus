@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="316" viewBox="0 0 960 316" role="img" aria-label="One boosting round: from the scores, SPOPlusObjective computes the gradient g equal to 2 times w-star minus w-tilde, for which the solver solves the problem with costs 2 s-hat minus c. Then d RMSE boosters with y equal to 0 and init equal to g are created, one tree per term is grown with update minus learning rate times mean gradient, model and scores are updated, early stopping checks the SPO+ loss on the validation set, and the next round starts.">
+<style>
+  text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 12px; fill: #000000; }
+  .t-mono, .t-label { font-family: Menlo, Consolas, "Courier New", monospace; }
+  .t-mono { font-size: 12px; } .t-label { font-size: 11px; }
+  .t-title { font-size: 13px; font-weight: 600; }
+  .t-small { font-size: 11px; }
+  .box, .box-spo { fill: #ffffff; stroke: #000000; stroke-width: 1.3; }
+  .box-old { fill: #ffffff; stroke: #000000; stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .group { fill: none; stroke: #000000; stroke-width: 0.8; }
+  .edge, .edge-spo { stroke: #000000; stroke-width: 1.3; fill: none; }
+  .edge-ret, .edge-spo-ret { stroke: #000000; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+  .boundary { stroke: #000000; stroke-width: 1; stroke-dasharray: 2 4; }
+  .m-fg, .m-spo { fill: #000000; }
+  .m-hollow { fill: #ffffff; stroke: #000000; stroke-width: 1.2; }
+</style>
+<rect x="0" y="0" width="960" height="316" fill="#ffffff"/>
+          <defs>
+            <marker id="b-fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-fg" d="M0,0 L10,5 L0,10 z"/></marker>
+            <marker id="b-spo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-spo" d="M0,0 L10,5 L0,10 z"/></marker>
+          </defs>
+
+          <rect class="box" x="20" y="36" width="164" height="88" rx="6"/>
+          <text class="t-small" x="32" y="54">1</text>
+          <text class="t-title" x="102" y="74" text-anchor="middle">Scores</text>
+          <text class="t-mono" x="102" y="96" text-anchor="middle">ŝ, n × d</text>
+
+          <rect class="box-spo" x="210" y="36" width="164" height="88" rx="6"/>
+          <text class="t-small" x="222" y="54">2</text>
+          <text class="t-title t-spo" x="292" y="74" text-anchor="middle">SPO+ gradient</text>
+          <text class="t-mono" x="292" y="96" text-anchor="middle">g = 2(w* − w̃)</text>
+
+          <rect class="box" x="400" y="36" width="164" height="88" rx="6"/>
+          <text class="t-small" x="412" y="54">3</text>
+          <text class="t-title" x="482" y="74" text-anchor="middle">d RMSE boosters</text>
+          <text class="t-mono" x="482" y="96" text-anchor="middle">y = 0</text>
+          <text class="t-mono" x="482" y="113" text-anchor="middle">init = g[:, k]</text>
+
+          <rect class="box" x="590" y="36" width="164" height="88" rx="6"/>
+          <text class="t-small" x="602" y="54">4</text>
+          <text class="t-title" x="672" y="74" text-anchor="middle">tree per term</text>
+          <text class="t-mono" x="672" y="96" text-anchor="middle">Δ = −lr·mean(g)</text>
+          <text class="t-small" x="672" y="113" text-anchor="middle">per leaf, in libebm</text>
+
+          <rect class="box" x="780" y="36" width="164" height="88" rx="6"/>
+          <text class="t-small" x="792" y="54">5</text>
+          <text class="t-title" x="862" y="74" text-anchor="middle">Update</text>
+          <text class="t-mono" x="862" y="96" text-anchor="middle">f_j += Δ</text>
+          <text class="t-mono" x="862" y="113" text-anchor="middle">ŝ += Δ[bin]</text>
+
+          <line class="edge-spo" x1="184" y1="80" x2="208" y2="80" marker-end="url(#b-spo)"/>
+          <line class="edge" x1="374" y1="80" x2="398" y2="80" marker-end="url(#b-fg)"/>
+          <line class="edge" x1="564" y1="80" x2="588" y2="80" marker-end="url(#b-fg)"/>
+          <line class="edge" x1="754" y1="80" x2="778" y2="80" marker-end="url(#b-fg)"/>
+
+          <rect class="box-spo" x="210" y="188" width="164" height="58" rx="6"/>
+          <text class="t-title t-spo" x="292" y="210" text-anchor="middle">Solver</text>
+          <text class="t-mono" x="292" y="232" text-anchor="middle">w̃ = w*(2ŝ − c)</text>
+          <line class="edge-spo" x1="262" y1="124" x2="262" y2="186" marker-end="url(#b-spo)"/>
+          <text class="t-label t-spo" x="254" y="160" text-anchor="end">2ŝ − c</text>
+          <line class="edge-spo-ret" x1="322" y1="188" x2="322" y2="126" marker-end="url(#b-spo)"/>
+          <text class="t-label t-spo" x="330" y="160">w̃</text>
+
+          <rect class="box" x="780" y="188" width="164" height="58" rx="6"/>
+          <text class="t-title" x="862" y="210" text-anchor="middle">Early Stopping</text>
+          <text class="t-small" x="862" y="230" text-anchor="middle">SPO+ on validation</text>
+          <line class="edge" x1="862" y1="124" x2="862" y2="186" marker-end="url(#b-fg)"/>
+
+          <polyline class="edge" points="862,246 862,286 102,286 102,126" marker-end="url(#b-fg)"/>
+          <text class="t-label" x="482" y="279" text-anchor="middle">next round, until no further progress</text>
+        </svg>
