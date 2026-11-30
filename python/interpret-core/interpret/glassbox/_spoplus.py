@@ -97,15 +97,16 @@ def make_spo_target(
     if not np.all(np.isfinite(costs)):
         msg = "costs contain non-finite values"
         raise ValueError(msg)
+    sols: npt.NDArray[np.float64]
     if solutions is None:
-        solutions = _solve_batch(solver, costs)
+        sols = _solve_batch(solver, costs)
     else:
-        solutions = np.asarray(solutions, dtype=np.float64)
-        if solutions.shape != costs.shape:
-            msg = f"solutions has shape {solutions.shape}, expected {costs.shape}"
+        sols = np.asarray(solutions, dtype=np.float64)
+        if sols.shape != costs.shape:
+            msg = f"solutions has shape {sols.shape}, expected {costs.shape}"
             raise ValueError(msg)
-    objectives = np.einsum("ij,ij->i", costs, solutions)
-    return SPOTarget(costs, solutions, objectives)
+    objectives = np.einsum("ij,ij->i", costs, sols)
+    return SPOTarget(costs, sols, objectives)
 
 
 def spo_plus_loss(
